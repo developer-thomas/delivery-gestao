@@ -1,0 +1,16 @@
+<app-page-header [title]="title" [pageSession]="pageSession" />
+
+<section>
+  <app-filter-table (filter)="filter($event)">
+    <app-base-button [label]="'Novo Colaborador'" [routerLink]="'/gerencial/configs/form'"></app-base-button>
+  </app-filter-table>
+
+  <app-commom-table
+    [data]="users"
+    [displayedColumns]="displayedColumns"
+    (detail)="gotoDetailPage($event)"
+    (delete)="deleteClient($event)"
+    [useEditBtn]="false"
+    [useDeleteBtn]="false"
+  ></app-commom-table>
+</section>

@@ -1,0 +1,200 @@
+<div class="min-h-screen bg-[#ffffff] p-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Breadcrumb -->
+    <div class="mb-2">
+      <span class="text-sm font-medium text-[#707070] tracking-wider uppercase">
+        ACESSOS
+      </span>
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-[#000000] mb-8">Novo colaborador</h1>
+
+    <form [formGroup]="collaboratorForm" (ngSubmit)="onSubmit()" class="space-y-8">
+      <!-- Dados do colaborador -->
+      <div>
+        <h2 class="text-xl font-bold text-[#000000] mb-6">Dados do colaborador</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Nome -->
+          <div>
+            <label class="block text-[#707070] text-sm font-medium mb-2">
+              Nome
+            </label>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Exemplo Preenchido"
+              class="w-full bg-[#f5f5f5] border-0 rounded-lg px-4 py-3 text-[#000000] placeholder-[#707070] focus:outline-none focus:ring-2 focus:ring-[#479bd2] focus:bg-white transition-all"
+            />
+          </div>
+
+          <!-- CPF -->
+          <div>
+            <label class="block text-[#707070] text-sm font-medium mb-2">
+              CPF
+            </label>
+            <input
+              type="text"
+              formControlName="cpf"
+              placeholder="000000000-00"
+              class="w-full bg-[#f5f5f5] border-0 rounded-lg px-4 py-3 text-[#000000] placeholder-[#707070] focus:outline-none focus:ring-2 focus:ring-[#479bd2] focus:bg-white transition-all"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Acesso e Avatar -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Acesso (2/3 da largura) -->
+        <div class="lg:col-span-2">
+          <h2 class="text-xl font-bold text-[#000000] mb-6">Acesso</h2>
+          
+          <div class="space-y-4">
+            <!-- E-mail -->
+            <div>
+              <label class="block text-[#707070] text-sm font-medium mb-2">
+                E-mail
+              </label>
+              <div class="relative">
+                <div class="absolute left-4 top-1/2 transform -translate-y-1/2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#707070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="7" r="4" stroke="#707070" stroke-width="2"/>
+                  </svg>
+                </div>
+                <input
+                  type="email"
+                  formControlName="email"
+                  placeholder="mail@email.com"
+                  class="w-full bg-[#f5f5f5] border-0 rounded-lg pl-12 pr-4 py-3 text-[#000000] placeholder-[#707070] focus:outline-none focus:ring-2 focus:ring-[#479bd2] focus:bg-white transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Senha -->
+            <div>
+              <label class="block text-[#707070] text-sm font-medium mb-2">
+                Senha
+              </label>
+              <div class="relative">
+                <div class="absolute left-4 top-1/2 transform -translate-y-1/2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="#707070" stroke-width="2"/>
+                    <circle cx="12" cy="16" r="1" fill="#707070"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#707070" stroke-width="2"/>
+                  </svg>
+                </div>
+                <input
+                  [type]="showPassword ? 'text' : 'password'"
+                  formControlName="password"
+                  placeholder="••••••••••"
+                  class="w-full bg-[#f5f5f5] border-0 rounded-lg pl-12 pr-12 py-3 text-[#000000] placeholder-[#707070] focus:outline-none focus:ring-2 focus:ring-[#479bd2] focus:bg-white transition-all"
+                />
+                <button
+                  type="button"
+                  (click)="togglePasswordVisibility()"
+                  class="absolute right-4 top-1/2 transform -translate-y-1/2 text-[#707070] hover:text-[#479bd2] transition-colors"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avatar (1/3 da largura) -->
+        <div class="flex flex-col items-center justify-start">
+          <div class="relative">
+            <!-- Avatar Circle -->
+            <div class="w-24 h-24 bg-[#c7c7c7] rounded-full flex items-center justify-center mb-3">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="7" r="4" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <!-- Camera Button -->
+            <button
+              type="button"
+              (click)="triggerFileInput()"
+              class="absolute -bottom-1 -right-1 w-8 h-8 bg-[#479bd2] hover:bg-[#3a8bc2] text-white rounded-full flex items-center justify-center transition-colors"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
+
+          <span class="text-sm text-[#000000] font-medium">Adicione uma foto</span>
+
+          <!-- Hidden File Input -->
+          <input
+            #fileInput
+            type="file"
+            accept="image/*"
+            class="hidden"
+            (change)="onFileSelected($event)"
+          />
+        </div>
+      </div>
+
+      <!-- Permissão -->
+      <div>
+        <h2 class="text-xl font-bold text-[#000000] mb-6">Permissão</h2>
+        
+        <!-- Select Access -->
+        <div class="mb-6">
+          <label class="block text-[#707070] text-sm font-medium mb-2">
+            Select access
+          </label>
+          <select
+            formControlName="role"
+            class="w-full max-w-md bg-[#f5f5f5] border-0 rounded-lg px-4 py-3 text-[#000000] focus:outline-none focus:ring-2 focus:ring-[#479bd2] focus:bg-white transition-all appearance-none"
+          >
+            <option value="">Selecione...</option>
+            <option value="admin">Admin</option>
+            <option value="manager">Manager</option>
+            <option value="user">User</option>
+          </select>
+        </div>
+
+        <!-- Permissions Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div 
+            *ngFor="let permission of permissions; let i = index"
+            (click)="togglePermission(i)"
+            [class]="permission.selected ? 'bg-[#479bd2] text-white' : 'bg-[#f5f5f5] text-[#000000]'"
+            class="p-4 rounded-lg cursor-pointer transition-colors hover:opacity-80 text-center font-medium"
+          >
+            {{ permission.name }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-end gap-4 pt-8">
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="px-8 py-3 border border-[#707070] text-[#707070] rounded-lg hover:bg-[#f5f5f5] transition-colors font-medium"
+        >
+          CANCELAR
+        </button>
+        
+        <button
+          type="submit"
+          [disabled]="collaboratorForm.invalid || isSubmitting"
+          class="px-8 py-3 bg-[#479bd2] hover:bg-[#3a8bc2] disabled:bg-[#c7c7c7] disabled:cursor-not-allowed text-white rounded-lg transition-colors font-medium"
+        >
+          <span *ngIf="!isSubmitting">SALVAR</span>
+          <span *ngIf="isSubmitting">SALVANDO...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

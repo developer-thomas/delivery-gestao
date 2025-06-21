@@ -1,0 +1,95 @@
+<div class="bg-[#ffffff] w-full max-w-2xl mx-auto">
+  <!-- Modal Header -->
+  <div class="flex items-start justify-between p-8 pb-6">
+    <h1 class="text-4xl font-bold text-[#000000]">Nova categoria</h1>
+    <button
+      type="button"
+      (click)="onCancel()"
+      class="text-[#000000] hover:text-[#707070] transition-colors p-1"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Modal Body -->
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="px-8 pb-8">
+    <div class="mb-8">
+      <!-- Nome Label -->
+      <label class="block text-[#707070] text-base font-normal mb-3">
+        Nome
+      </label>
+      
+      <!-- Input Container - Text Input + File Input lado a lado -->
+      <div class="flex gap-4">
+        <!-- Text Input -->
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="Exemplo preenchido"
+          class="flex-1 bg-[#f5f5f5] border-0 rounded-lg px-4 py-4 text-[#000000] placeholder-[#707070] focus:outline-none focus:ring-2 focus:ring-[#479bd2] focus:bg-white transition-all"
+        />
+        
+        <!-- File Input (Image Icon) -->
+        <label class="cursor-pointer">
+          <input
+            type="file"
+            accept="image/*"
+            class="hidden"
+            (change)="onFileSelected($event)"
+          />
+          <div class="bg-[#f5f5f5] hover:bg-[#e8e8e8] border-0 rounded-lg p-4 flex items-center justify-center transition-colors min-w-[56px] h-[56px]">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="#000000" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="#000000" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="#000000" stroke-width="2"/>
+            </svg>
+          </div>
+        </label>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched" 
+           class="mt-2 text-red-500 text-sm">
+        <span *ngIf="categoryForm.get('name')?.hasError('required')">
+          Nome da categoria é obrigatório
+        </span>
+        <span *ngIf="categoryForm.get('name')?.hasError('minlength')">
+          Nome deve ter pelo menos 3 caracteres
+        </span>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="flex justify-end">
+      <button
+        type="submit"
+        [disabled]="categoryForm.invalid || isSubmitting"
+        class="bg-[#479bd2] hover:bg-[#3a8bc2] disabled:bg-[#c7c7c7] disabled:cursor-not-allowed text-white font-semibold px-12 py-4 rounded-lg transition-colors duration-200 text-base tracking-wider"
+      >
+        <span *ngIf="!isSubmitting">SALVAR</span>
+        <span *ngIf="isSubmitting" class="flex items-center gap-2">
+          <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          SALVANDO...
+        </span>
+      </button>
+    </div>
+  </form>
+
+  <!-- Floating Camera Button -->
+  <div class="fixed bottom-8 right-8">
+    <button
+      type="button"
+      class="bg-[#479bd2] hover:bg-[#3a8bc2] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors duration-200"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </button>
+  </div>
+</div>

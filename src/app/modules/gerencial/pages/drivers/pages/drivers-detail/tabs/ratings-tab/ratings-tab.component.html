@@ -1,0 +1,34 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div 
+      *ngFor="let rating of ratings" 
+      class="bg-white rounded-2xl border border-[#ededed] p-6 flex flex-col"
+    >
+      <!-- Stars and Time -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center">
+          <mat-icon 
+            *ngFor="let star of getStarsArray(rating.stars)" 
+            [class]="star <= rating.stars ? 'text-[#d4b728]' : 'text-[#c2c9d1]'"
+            class="text-lg"
+          >
+            star
+          </mat-icon>
+        </div>
+        <span class="text-sm text-[#38383a]">{{ rating.timeAgo }}</span>
+      </div>
+  
+      <!-- Comment -->
+      <div class="flex-1 mb-4">
+        <p class="text-[#181819] text-sm leading-relaxed">
+          {{ rating.comment }}
+        </p>
+      </div>
+  
+      <!-- Reviewer Info -->
+      <div class="flex items-center mt-auto">
+        <div class="w-8 h-8 rounded-full bg-[#d9d9d9] flex-shrink-0 mr-3"></div>
+        <span class="text-sm text-[#38383a] font-medium">{{ rating.reviewerName }}</span>
+      </div>
+    </div>
+  </div>
+  

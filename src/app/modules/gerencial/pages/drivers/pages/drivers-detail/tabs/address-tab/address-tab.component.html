@@ -1,0 +1,40 @@
+<div class="bg-white rounded-2xl border border-[#ededed] p-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-16 gap-y-6">
+      <!-- Column 1 -->
+      <div class="space-y-6">
+        <div>
+          <p class="text-sm font-medium text-[#38383a] mb-1">Logradouro</p>
+          <p class="text-[#181819] font-medium">{{ address.logradouro }}</p>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-[#38383a] mb-1">Cidade</p>
+          <p class="text-[#181819]">{{ address.cidade }}</p>
+        </div>
+      </div>
+  
+      <!-- Column 2 -->
+      <div class="space-y-6">
+        <div>
+          <p class="text-sm font-medium text-[#38383a] mb-1">Número</p>
+          <p class="text-[#181819]">{{ address.numero }}</p>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-[#38383a] mb-1">Estado</p>
+          <p class="text-[#181819]">{{ address.estado }}</p>
+        </div>
+      </div>
+  
+      <!-- Column 3 -->
+      <div class="space-y-6">
+        <div>
+          <p class="text-sm font-medium text-[#38383a] mb-1">Bairro</p>
+          <p class="text-[#181819]">{{ address.bairro }}</p>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-[#38383a] mb-1">CEP</p>
+          <p class="text-[#181819]">{{ address.cep }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  

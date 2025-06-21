@@ -1,0 +1,36 @@
+:host ::ng-deep {
+    .mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs > .mat-mdc-tab-header .mat-mdc-tab-label {
+      padding: 0 24px;
+    }
+  
+    .mat-mdc-tab-header {
+      border-bottom: 1px solid #ededed;
+      margin-bottom: 1.5rem;
+    }
+  
+    .mat-mdc-tab-labels {
+      justify-content: flex-start;
+    }
+  
+    .mat-mdc-tab-label {
+      min-width: unset !important;
+      padding: 0 16px !important;
+      height: 48px !important;
+      opacity: 0.6 !important;
+      font-weight: 500;
+      color: #38383a !important; /* Inactive tab text color */
+    }
+  
+    .mat-mdc-tab-label-active {
+      opacity: 1 !important;
+      color: #101010 !important; /* Active tab text color */
+    }
+  
+    .mat-mdc-tab-indicator {
+      background-color: #101010 !important; /* Active tab indicator color */
+      height: 2px !important;
+    }
+  
+    // Custom styles for driver details component
+  }
+  

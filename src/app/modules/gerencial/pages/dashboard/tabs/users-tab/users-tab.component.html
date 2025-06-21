@@ -1,0 +1,287 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Gênero dos usuários -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e0e0e0]">
+      <h3 class="text-lg font-medium text-[#000000] mb-6">Gênero dos usuários</h3>
+      
+      <div class="flex items-center justify-between">
+        <!-- Donut Chart -->
+        <div class="relative w-40 h-40">
+          <svg class="w-40 h-40 transform -rotate-90" viewBox="0 0 100 100">
+            <!-- Background circle -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#f0f0f0"
+              stroke-width="15"
+            />
+            <!-- Homens (60%) - Azul escuro -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#479bd2"
+              stroke-width="15"
+              stroke-dasharray="113.1 188.5"
+              stroke-dashoffset="0"
+              stroke-linecap="round"
+            />
+            <!-- Mulheres (25%) - Azul claro -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#5ba3d4"
+              stroke-width="15"
+              stroke-dasharray="47.1 188.5"
+              stroke-dashoffset="-113.1"
+              stroke-linecap="round"
+            />
+            <!-- Outros (15%) - Cinza -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#c7c7c7"
+              stroke-width="15"
+              stroke-dasharray="28.3 188.5"
+              stroke-dashoffset="-160.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <!-- Legend -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#479bd2] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">Homens</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#5ba3d4] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">Mulheres</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#c7c7c7] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">Outros</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Idade dos usuários -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e0e0e0]">
+      <h3 class="text-lg font-medium text-[#000000] mb-6">Idade dos usuários</h3>
+      
+      <div class="flex items-center justify-between">
+        <!-- Donut Chart -->
+        <div class="relative w-40 h-40">
+          <svg class="w-40 h-40 transform -rotate-90" viewBox="0 0 100 100">
+            <!-- Background circle -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#f0f0f0"
+              stroke-width="15"
+            />
+            <!-- 18 a 24 anos (40%) - Azul escuro -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#479bd2"
+              stroke-width="15"
+              stroke-dasharray="75.4 188.5"
+              stroke-dashoffset="0"
+              stroke-linecap="round"
+            />
+            <!-- 25 a 30 anos (35%) - Azul claro -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#5ba3d4"
+              stroke-width="15"
+              stroke-dasharray="66.0 188.5"
+              stroke-dashoffset="-75.4"
+              stroke-linecap="round"
+            />
+            <!-- Outras idades (25%) - Cinza -->
+            <circle
+              cx="50"
+              cy="50"
+              r="30"
+              fill="none"
+              stroke="#c7c7c7"
+              stroke-width="15"
+              stroke-dasharray="47.1 188.5"
+              stroke-dashoffset="-141.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <!-- Legend -->
+        <div class="space-y-2">
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#479bd2] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">18 a 24 anos</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#5ba3d4] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">25 a 30 anos</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#c7c7c7] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">31 a 39 anos</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#c7c7c7] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">40 a 49 anos</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#c7c7c7] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">50 a 59 anos</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-4 h-4 bg-[#c7c7c7] rounded-sm"></div>
+            <span class="text-sm text-[#000000]">60+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frequência de corridas -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e0e0e0]">
+      <h3 class="text-lg font-medium text-[#707070] mb-6">Frequência de corridas</h3>
+      
+      <div class="space-y-6">
+        <!-- Y-axis and Chart Container -->
+        <div class="relative">
+          <!-- Y-axis labels -->
+          <div class="absolute -left-8 top-0 h-48 flex flex-col justify-between text-xs text-[#707070]">
+            <span>30+</span>
+            <span>20</span>
+            <span>10</span>
+          </div>
+
+          <!-- Chart -->
+          <div class="flex items-end justify-center h-48 gap-8 ml-4">
+            <!-- Semana -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 bg-[#f5f5f5] rounded-t-lg relative h-40 flex flex-col justify-end">
+                <div class="bg-[#479bd2] h-16 rounded-t-lg"></div>
+                <div class="bg-[#5ba3d4] h-12"></div>
+                <div class="bg-[#7bb8d8] h-12"></div>
+              </div>
+              <span class="text-sm text-[#707070] mt-3">Semana</span>
+              <!-- Value labels -->
+              <div class="flex flex-col items-center mt-2">
+                <div class="bg-[#f5f5f5] rounded-full px-3 py-1 text-xs text-[#707070] mb-1">0000000</div>
+              </div>
+            </div>
+
+            <!-- Mês -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 bg-[#f5f5f5] rounded-t-lg relative h-40 flex flex-col justify-end">
+                <div class="bg-[#479bd2] h-20 rounded-t-lg"></div>
+                <div class="bg-[#5ba3d4] h-10"></div>
+                <div class="bg-[#7bb8d8] h-10"></div>
+              </div>
+              <span class="text-sm text-[#707070] mt-3">Mês</span>
+              <!-- Value labels -->
+              <div class="flex flex-col items-center mt-2">
+                <div class="bg-[#f5f5f5] rounded-full px-3 py-1 text-xs text-[#707070] mb-1">0000000</div>
+              </div>
+            </div>
+
+            <!-- Ano -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 bg-[#f5f5f5] rounded-t-lg relative h-40 flex flex-col justify-end">
+                <div class="bg-[#479bd2] h-24 rounded-t-lg"></div>
+                <div class="bg-[#5ba3d4] h-8"></div>
+                <div class="bg-[#7bb8d8] h-8"></div>
+              </div>
+              <span class="text-sm text-[#707070] mt-3">Ano</span>
+              <!-- Value labels -->
+              <div class="flex flex-col items-center mt-2">
+                <div class="bg-[#f5f5f5] rounded-full px-3 py-1 text-xs text-[#707070] mb-1">0000000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex justify-center gap-6">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 bg-[#7bb8d8] rounded-full"></div>
+            <span class="text-xs text-[#707070]">1x semana</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 bg-[#5ba3d4] rounded-full"></div>
+            <span class="text-xs text-[#707070]">2 a 3x semana</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 bg-[#479bd2] rounded-full"></div>
+            <span class="text-xs text-[#707070]">5x + semana</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frequência de reports -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e0e0e0]">
+      <h3 class="text-lg font-medium text-[#707070] mb-6">Frequência de reports</h3>
+      
+      <div class="space-y-6">
+        <!-- Y-axis and Chart Container -->
+        <div class="relative">
+          <!-- Y-axis labels -->
+          <div class="absolute -left-8 top-0 h-48 flex flex-col justify-between text-xs text-[#707070]">
+            <span>30+</span>
+            <span>20</span>
+            <span>10</span>
+          </div>
+
+          <!-- Chart -->
+          <div class="flex items-end justify-center h-48 gap-6 ml-4">
+            <!-- Atraso -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 bg-[#479bd2] rounded-t-lg h-32"></div>
+              <span class="text-sm text-[#707070] mt-3">Atraso</span>
+              <div class="bg-[#f5f5f5] rounded-full px-3 py-1 text-xs text-[#707070] mt-2">0000000</div>
+            </div>
+
+            <!-- Cancelamento -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 bg-[#479bd2] rounded-t-lg h-36"></div>
+              <span class="text-sm text-[#707070] mt-3">Cancelamento</span>
+              <div class="bg-[#f5f5f5] rounded-full px-3 py-1 text-xs text-[#707070] mt-2">0000000</div>
+            </div>
+
+            <!-- Rota -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 bg-[#479bd2] rounded-t-lg h-40"></div>
+              <span class="text-sm text-[#707070] mt-3">Rota</span>
+              <div class="bg-[#f5f5f5] rounded-full px-3 py-1 text-xs text-[#707070] mt-2">0000000</div>
+            </div>
+
+            <!-- Exemplo -->
+            <div class="flex flex-col items-center">
+              <div class="w-16 bg-[#479bd2] rounded-t-lg h-44"></div>
+              <span class="text-sm text-[#707070] mt-3">Exemplo</span>
+              <div class="bg-[#f5f5f5] rounded-full px-3 py-1 text-xs text-[#707070] mt-2">0000000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,125 @@
+<div class="min-h-screen bg-[#ffffff] p-6">
+    <div class="mx-auto">
+      <!-- Breadcrumb -->
+      <div class="mb-2">
+        <span class="text-sm font-medium text-[#3a3a3a] tracking-wider uppercase">
+          USUÁRIOS
+        </span>
+      </div>
+
+      <!-- Header with Title and Toggle -->
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-normal text-[#000000]">
+          Detalhes de Usuários
+        </h1>
+        <mat-slide-toggle class="scale-75"></mat-slide-toggle>
+      </div>
+
+      <!-- User Details Card -->
+      <mat-card class="mb-8 shadow-sm border border-[#d9d9d9]">
+        <mat-card-content class="p-8">
+          <div class="flex items-start gap-8">
+            <!-- Avatar -->
+            <div class="flex-shrink-0">
+              <div class="w-20 h-20 bg-[#c7c7c7] rounded-full flex items-center justify-center">
+                <mat-icon class="text-[#ffffff] text-3xl">person</mat-icon>
+              </div>
+            </div>
+
+            <!-- User Information Grid -->
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-6">
+              <!-- Nome -->
+              <div>
+                <div class="text-sm font-medium text-[#000000] mb-1">Nome</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.name }}</div>
+              </div>
+
+              <!-- Email -->
+              <div>
+                <div class="text-sm font-medium text-[#000000] mb-1">Email</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.email }}</div>
+              </div>
+
+              <!-- Nascimento -->
+              <div>
+                <div class="text-sm font-medium text-[#000000] mb-1">Nascimento</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.birthDate }}</div>
+              </div>
+
+              <!-- Telefone -->
+              <div>
+                <div class="text-sm font-medium text-[#000000] mb-1">Telefone</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.phone }}</div>
+              </div>
+
+              <!-- CPF -->
+              <div>
+                <div class="text-sm font-medium text-[#000000] mb-1">CPF</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.cpf }}</div>
+              </div>
+
+              <!-- Estado -->
+              <div>
+                <div class="text-sm font-medium text-[#000000] mb-1">Estado</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.state }}</div>
+              </div>
+
+              <!-- Cidade (spans 2 columns on larger screens) -->
+              <div class="lg:col-span-2">
+                <div class="text-sm font-medium text-[#000000] mb-1">Cidade</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.city }}</div>
+              </div>
+
+              <!-- Sexo -->
+              <div>
+                <div class="text-sm font-medium text-[#000000] mb-1">Sexo</div>
+                <div class="text-sm text-[#3a3a3a]">{{ userData.gender }}</div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Reviews Section -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-normal text-[#000000] mb-6">Avaliações</h2>
+      </div>
+
+      <!-- Reviews Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <mat-card 
+          *ngFor="let review of reviews" 
+          class="shadow-sm border border-[#d9d9d9]"
+        >
+          <mat-card-content class="p-6">
+            <!-- Rating and Time -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1">
+                <mat-icon 
+                  *ngFor="let star of getStarArray(review.rating)" 
+                  [class]="star ? 'text-[#d4b728]' : 'text-[#c9c9c9]'"
+                  class="text-lg"
+                >
+                  star
+                </mat-icon>
+              </div>
+              <span class="text-xs text-[#3a3a3a]">{{ review.timeAgo }}</span>
+            </div>
+
+            <!-- Review Content -->
+            <p class="text-sm text-[#000000] leading-relaxed mb-6">
+              {{ review.content }}
+            </p>
+
+            <!-- Company Info -->
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-[#c7c7c7] rounded-full flex items-center justify-center">
+                <mat-icon class="text-[#ffffff] text-sm">business</mat-icon>
+              </div>
+              <span class="text-sm text-[#3a3a3a]">{{ review.company }}</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>

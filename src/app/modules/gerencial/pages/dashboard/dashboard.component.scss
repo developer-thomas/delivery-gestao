@@ -1,0 +1,24 @@
+::ng-deep .dashboard-tabs {
+  .mat-mdc-tab-group {
+    --mdc-tab-indicator-active-indicator-color: #479bd2;
+  }
+
+  .mat-mdc-tab {
+    --mdc-secondary-navigation-tab-label-text-color: #707070;
+    --mdc-secondary-navigation-tab-active-label-text-color: #479bd2;
+  }
+
+  .mat-mdc-tab-header {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .mat-mdc-tab-label {
+    font-weight: 500;
+    font-size: 16px;
+  }
+}
+
+select option {
+  background-color: white;
+  color: black;
+}
